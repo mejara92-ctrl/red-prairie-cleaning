@@ -1,0 +1,645 @@
+{
+  "_about": "Red Prairie Cleaning master service catalog. This is the ONE place a service's name, price, scope, add-ons, limits, time and policies are defined. Change it here, bump `revision` and `revised`, then run tools/check-catalog.js. Website, crew app and Liz's reference must match this file.",
+  "revision": "2026-11-26.3",
+  "revised": "2026-11-26",
+  "status": "DRAFT. Website facts verified against the site files and the live /pricing page on 2026-11-26. Liz's side checked on 2026-11-26 against Quo (customer line 580-215-0915): the 100 most recent call transcripts (Nov 6 to Nov 25) and her outgoing texts since Oct 27. Crew app and the /call console have NOT been inspected. source=approved means a decision Mike stated earlier; open means it needs his answer.",
+  "source_key": {
+    "site": "Verified in the website files (js/rp-pricing-engine.js, js/rp-messages.js, booking flow, /pricing) on the revised date",
+    "approved": "Decision Mike stated directly; not yet confirmed against the app or Liz's console",
+    "open": "Not decided or sources disagree. See open_decisions",
+    "liz": "Observed in Liz's calls or texts in Quo on the revised date. What she says today, not an approved rule"
+  },
+  "policies": {
+    "payment": {
+      "rule": "No deposit. Nothing due at booking. Customer pays after the clean is done and they have seen it.",
+      "source": "site"
+    },
+    "tax": {
+      "rule": "Quotes, customer texts and the website do not add or mention tax; it is handled on the back end.",
+      "source": "approved"
+    },
+    "price_confirmation": {
+      "rule": "The online or phone price is the quote. The crew does a quick walkthrough on arrival and confirms it with the customer before starting. Any change is agreed before work starts; nothing is added afterward. Never promise a firm price with no re-check on arrival.",
+      "source": "site"
+    },
+    "heavy_condition": {
+      "rule": "Heavy buildup is not priced online or by phone. The customer is told to flag it at booking; the crew quotes the extra on site before starting. The customer approves it or keeps the standard clean at the booked price.",
+      "definition": "Noticeably more than a lived-in home: grease in the oven or on the stovetop, heavy soap scum or hard water, trash or belongings left behind, dust or pet hair throughout.",
+      "source": "site"
+    },
+    "cannot_price_online": {
+      "rule": "Move-out with water off, A/C not working, or signs of mold or pests is not priced online. It goes to a call or text for a hand quote.",
+      "source": "site"
+    },
+    "utilities": {
+      "rule": "Water and power must be on. The booking questionnaire asks 'Are the water and power on?'",
+      "source": "approved"
+    },
+    "minimum_charge": {
+      "rule": "$120 per visit, one-time or recurring.",
+      "amount": 120,
+      "source": "site"
+    },
+    "guarantee_window_hours": {
+      "value": 48,
+      "source": "site"
+    },
+    "guarantees": {
+      "deposit": {
+        "name": "Defend Your Deposit",
+        "applies_to": [
+          "moveout"
+        ],
+        "rule": "If the landlord or property manager flags something we missed, the customer tells us within 48 hours and we come back and fix it, free. We re-clean; we never promise a deposit will be returned.",
+        "source": "site"
+      },
+      "satisfaction": {
+        "name": "Satisfaction Guaranteed",
+        "applies_to": [
+          "deep",
+          "maintenance",
+          "reset",
+          "carpet",
+          "cardetailing"
+        ],
+        "rule": "Not happy with something we cleaned? Tell us within 48 hours and we come back and fix it, free.",
+        "source": "site"
+      },
+      "none": {
+        "applies_to": [
+          "hourly"
+        ],
+        "rule": "Customer-directed time. No guarantee and Defend Your Deposit does not apply.",
+        "source": "site"
+      }
+    },
+    "inspections": {
+      "rule": "We never receive a move-out inspection date or time and do not track pass/fail. A finished job that needs rework gets a Reclean listing what to redo.",
+      "source": "approved"
+    },
+    "rescheduling_cancellation": {
+      "rule": "Customer can call or text to move or cancel. No contract on recurring. No cancellation or lockout fee.",
+      "source": "approved"
+    },
+    "arrival": {
+      "rule": "30-minute arrival window. Same-day and next-day openings are often available but never promised.",
+      "source": "site"
+    },
+    "access": {
+      "rule": "Customer does not need to be home. Key, lockbox code or property manager contact is enough. Move-outs clean best empty.",
+      "source": "site"
+    },
+    "discounts": {
+      "rule": "No military or first-responder discount. No recurring discount; recurring Basic is the same $120 every visit and never requires a Deep Clean first.",
+      "source": "site"
+    },
+    "repeat_clients": {
+      "rule": "Repeat-client offers are Basic $120, Deep $230, Whole-Home Reset $460 (same as public prices). Contact the client for consent before any rebooking.",
+      "source": "approved"
+    },
+    "reviews": {
+      "rule": "Google review requests go to regular residential clients only, never to property managers or similar business clients.",
+      "source": "approved"
+    },
+    "service_area": {
+      "towns": [
+        "Lawton",
+        "Fort Sill",
+        "Cache",
+        "Elgin",
+        "Medicine Park",
+        "Duncan"
+      ],
+      "rule": "Addresses outside the core area are flagged for the office, never blocked.",
+      "source": "site"
+    },
+    "travel_fee": {
+      "rule": "Duncan addresses carry a flat $50 travel fee per visit, shown in the total before the customer confirms. No travel fee in Lawton, Fort Sill, Cache, Elgin or Medicine Park.",
+      "fees": {
+        "Duncan": 50
+      },
+      "source": "approved"
+    },
+    "add_on_list": {
+      "rule": "The add-ons in this catalog are the full approved list (carpet, pet enzyme, exterior windows and screens, garage floor, junk haul, car detailing, extra time, second cleaner, and laundry and fridge interior on Hourly).",
+      "source": "approved"
+    },
+    "phone_prices": {
+      "rule": "Liz quotes the same prices as the website: Basic $120 / 3 hours, Deep $230 / 6 hours, Whole-Home Reset $460 / 6 hours with two cleaners. More time is the better deal. Move-out: 1 bed $199, 2 bed $299, 3 bed $399, 4 bed $499.",
+      "source": "approved"
+    }
+  },
+  "addons": {
+    "carpet": {
+      "name": "Carpet Cleaning",
+      "price_per_room": 50,
+      "customer_wording": "Hot-water extraction with pre-treatment and normal spot treatment, for the rooms you choose.",
+      "cleaner_task": "Carpet extraction (Mytee 2002CS) in the booked number of rooms. Only Mytee-trained crew.",
+      "source": "site"
+    },
+    "carpetPetEnzyme": {
+      "name": "Pet Enzyme Treatment",
+      "price_per_room": 25,
+      "requires": "carpet",
+      "customer_wording": "Breaks down pet odor and stains at the source.",
+      "cleaner_task": "Apply enzyme treatment in every booked carpet room.",
+      "source": "site"
+    },
+    "windows": {
+      "name": "Exterior Windows",
+      "price_per_window": 6,
+      "minimum": 100,
+      "screens_per_window": 3,
+      "two_story_uplift_pct": 40,
+      "customer_wording": "$6 a window, $100 minimum. Screens +$3 a window. Two-story +40%. Crew confirms the count before starting.",
+      "cleaner_task": "Exterior glass on the booked windows; screens removed, washed and rehung only if screens were booked. Confirm count with customer before starting.",
+      "source": "site"
+    },
+    "garage": {
+      "name": "Garage Floor Wash",
+      "price": 100,
+      "customer_wording": "Garage floor washed. Garage must be completely empty.",
+      "cleaner_task": "Wash the garage floor. If the garage is not empty, call the office before starting.",
+      "source": "site"
+    },
+    "junk": {
+      "name": "Junk Haul",
+      "price": null,
+      "quoted": true,
+      "customer_wording": "Quoted separately by volume before the cleaning date. Never in the booked total without the customer's OK.",
+      "cleaner_task": "Only if the office confirms a junk-haul price was approved.",
+      "source": "site"
+    },
+    "cardetail": {
+      "name": "Interior Car Detailing",
+      "standard": {
+        "price": 120,
+        "hours": 3
+      },
+      "deep": {
+        "price": 240,
+        "hours": 6
+      },
+      "pet_hair": 50,
+      "customer_wording": "Standard: vacuum, wipe-down, glass, door jambs. Deep adds shampooed seats and carpets, vents and crevices. Interior only.",
+      "cleaner_task": "Interior detail at the booked level; pet hair removal only if booked.",
+      "source": "site"
+    },
+    "extraHours": {
+      "name": "Extra Time",
+      "price_per_hour_per_cleaner": 40,
+      "max_online": 5,
+      "customer_wording": "$40 an hour per cleaner, added at booking.",
+      "cleaner_task": "Booked hours include the extra time.",
+      "source": "site"
+    },
+    "secondCleaner": {
+      "name": "Second Cleaner",
+      "price": "Doubles the base: +$120 on Basic, +$230 on Deep",
+      "customer_wording": "A second cleaner for the same hours, so twice the work in one visit.",
+      "cleaner_task": "Two cleaners assigned for the full booked hours.",
+      "source": "site"
+    },
+    "laundry": {
+      "name": "Laundry Service",
+      "price_per_load": 35,
+      "customer_wording": "Wash, dry and fold by the load. Hourly Cleaning only, booked by phone.",
+      "cleaner_task": "Booked number of loads.",
+      "source": "site"
+    },
+    "fridge": {
+      "name": "Refrigerator Interior",
+      "price": 50,
+      "customer_wording": "Shelves, drawers, walls and spills. Hourly Cleaning only; already included in every move-out.",
+      "cleaner_task": "Clean inside the refrigerator.",
+      "source": "site"
+    }
+  },
+  "services": {
+    "moveout": {
+      "name": "Move-Out Cleaning",
+      "also_called": [
+        "Move-In / Move-Out Cleaning"
+      ],
+      "sold": [
+        "website",
+        "phone"
+      ],
+      "basis": "Outcome-based: the full checklist is finished regardless of time.",
+      "pricing": {
+        "by_bedrooms": {
+          "1": 199,
+          "2": 299,
+          "3": 399,
+          "4": 499,
+          "5": 599
+        },
+        "six_plus_bedrooms": "Custom quote by call or text",
+        "bathrooms": "Never change the price",
+        "square_footage": "Never changes the price",
+        "source": "site",
+        "five_bedrooms_note": "Website lists 5 bedrooms at $599. Mike confirmed 1 to 4 bedrooms on 2026-11-26; 5 bedroom not yet reconfirmed."
+      },
+      "time_and_crew": {
+        "planned": {
+          "1": {
+            "crew": 1,
+            "on_site_hours": 8
+          },
+          "2": {
+            "crew": 1,
+            "on_site_hours": 8
+          },
+          "3": {
+            "crew": 2,
+            "on_site_hours": 6
+          },
+          "4": {
+            "crew": 2,
+            "on_site_hours": 8
+          },
+          "5": {
+            "crew": 2,
+            "on_site_hours": 10
+          }
+        },
+        "labor_hours_note": "Labor hours = crew x on-site hours (3 bed = 12 labor hours, not 12 hours at the house).",
+        "customer_rule": "Never state a headcount to customers. Say: flat price, full checklist, typically done in one day. Crew size and labor hours go in the crew note only.",
+        "source": "site",
+        "customer_rule_source": "approved"
+      },
+      "included_customer": [
+        "Inside and outside of the oven, refrigerator and all appliances",
+        "Inside cabinets, drawers and closets",
+        "Bathrooms scrubbed top to bottom",
+        "Interior windows, sills and tracks",
+        "Baseboards, doors, fixtures and trim",
+        "Ceiling fans, vents and light fixtures",
+        "All floors throughout",
+        "Every other room and surface inside the home"
+      ],
+      "cleaner_instructions": [
+        "Interior only. Nothing outside the home except a quick courtesy garage sweep (no degreaser on garage stains).",
+        "Pull out the stove and fridge, and the washer and dryer when present, and clean behind them.",
+        "Most-missed items: light fixtures, switch plates, range hood, cabinets, baseboards, dusting.",
+        "Guided checklist (CleanPilot) is required on move-outs.",
+        "Walk through on arrival. If the home does not match the booking, call the office before starting."
+      ],
+      "cleaner_instructions_source": "approved",
+      "exclusions": [
+        "Exterior windows",
+        "Garage floor wash",
+        "Carpet extraction",
+        "Junk removal"
+      ],
+      "addons": [
+        "carpet",
+        "carpetPetEnzyme",
+        "windows",
+        "garage",
+        "junk",
+        "cardetail"
+      ],
+      "condition_limits": "Standard move-out condition. Heavy buildup quoted on site. Water off, A/C out, mold or pests: hand quote by phone.",
+      "guarantee": "deposit",
+      "source": "site",
+      "quote_inputs": "Bedrooms set the price. Do not ask for square footage."
+    },
+    "moveout_fortsill": {
+      "name": "Fort Sill Move-Out",
+      "sold": [
+        "phone",
+        "website (arrives as Move-Out Cleaning)"
+      ],
+      "extends": "moveout",
+      "pricing": {
+        "note": "The website's Fort Sill page shows the standard move-out prices ($199 to $599). Whether Corvias housing is priced the same is not confirmed.",
+        "source": "open",
+        "decision": "D3"
+      },
+      "corvias_requirements": [
+        "Never put anything in the home's trash cans.",
+        "Anything broken must be documented.",
+        "Result must be perfect and spotless; any issue goes to the office.",
+        "Corvias requires Zep Wet-Look LVP floor polish. Crew brings it or requests it."
+      ],
+      "corvias_requirements_source": "approved",
+      "guarantee": "deposit"
+    },
+    "moveout_plus_carpet": {
+      "name": "Move-Out Plus Carpet",
+      "retired": true,
+      "use_instead": "Move-Out Cleaning plus the carpet add-on at $50 a room",
+      "source": "approved"
+    },
+    "fortsill_punch_list": {
+      "name": "Fort Sill Punch List",
+      "sold": [
+        "phone only; deliberately not on the website"
+      ],
+      "time": "Typical job length 4 hours",
+      "time_source": "approved",
+      "pricing": {
+        "note": "No price or scope on file in anything inspected.",
+        "source": "open",
+        "decision": "D5"
+      }
+    },
+    "make_ready": {
+      "name": "Make-Ready Clean",
+      "sold": [
+        "phone only; deliberately not on the website"
+      ],
+      "pricing": {
+        "note": "No price or scope on file in anything inspected.",
+        "source": "open",
+        "decision": "D5"
+      }
+    },
+    "commercial": {
+      "name": "Commercial Cleaning",
+      "sold": [
+        "phone; listed by name in the website footer"
+      ],
+      "pricing": {
+        "note": "Bid per job. No rate card on file.",
+        "source": "open",
+        "decision": "D5"
+      },
+      "reviews": "No Google review request."
+    },
+    "reclean": {
+      "name": "Reclean",
+      "sold": [
+        "internal"
+      ],
+      "pricing": {
+        "note": "Free when it falls under a guarantee inside 48 hours. Anything else is not defined.",
+        "source": "open",
+        "decision": "D5"
+      }
+    },
+    "deep": {
+      "name": "Deep Cleaning",
+      "also_called": [
+        "Deep Clean"
+      ],
+      "sold": [
+        "website",
+        "phone"
+      ],
+      "basis": "Time-based: the customer's priorities come first, in their order. The standard list applies only if they don't specify.",
+      "pricing": {
+        "price": 230,
+        "was_price": 240,
+        "hours": 6,
+        "crew": 1,
+        "extra_hour": 40,
+        "second_cleaner": 230,
+        "source": "site"
+      },
+      "included_customer": [
+        "Kitchen, detailed clean",
+        "Bathrooms scrubbed top to bottom",
+        "Inside oven and microwave",
+        "Baseboards, doors and fixtures",
+        "Floors throughout",
+        "All reachable surfaces"
+      ],
+      "customer_expectation": "It is six hours of one cleaner's time, not a finished checklist. If the home needs more, the customer adds time or books a second visit; nothing is added without their OK.",
+      "cleaner_instructions": [
+        "Ask for or read the customer's priorities first and work that list in order.",
+        "Always one cleaner unless a second cleaner was booked.",
+        "Photos are optional; skip them when the client is home."
+      ],
+      "cleaner_instructions_source": "approved",
+      "exclusions": [
+        "Not a move-out; no inspection guarantee"
+      ],
+      "addons": [
+        "extraHours",
+        "secondCleaner",
+        "carpet",
+        "carpetPetEnzyme",
+        "windows",
+        "garage",
+        "cardetail"
+      ],
+      "guarantee": "satisfaction",
+      "source": "site"
+    },
+    "maintenance": {
+      "name": "Basic Cleaning",
+      "also_called": [
+        "Basic Clean",
+        "Recurring Cleaning"
+      ],
+      "sold": [
+        "website",
+        "phone"
+      ],
+      "basis": "Time-based, same rule as Deep Cleaning.",
+      "pricing": {
+        "price": 120,
+        "hours": 3,
+        "crew": 1,
+        "extra_hour": 40,
+        "second_cleaner": 120,
+        "recurring": "Weekly, every 2 weeks or monthly at the same $120 a visit. No contract. No Deep Clean required first.",
+        "source": "site"
+      },
+      "included_customer": [
+        "Kitchen wiped down and tidied",
+        "Bathrooms cleaned and sanitized",
+        "Dusting throughout",
+        "Floors throughout",
+        "Everyday surfaces refreshed"
+      ],
+      "customer_expectation": "Three hours of one cleaner's time for a home that is already tidy.",
+      "cleaner_instructions": [
+        "Customer's priorities first; standard list only if none given.",
+        "Always one cleaner unless a second cleaner was booked.",
+        "Photos are optional; skip them when the client is home."
+      ],
+      "cleaner_instructions_source": "approved",
+      "addons": [
+        "extraHours",
+        "secondCleaner",
+        "carpet",
+        "carpetPetEnzyme",
+        "windows",
+        "garage",
+        "cardetail"
+      ],
+      "guarantee": "satisfaction",
+      "source": "site"
+    },
+    "reset": {
+      "name": "Whole-Home Reset",
+      "sold": [
+        "website",
+        "phone"
+      ],
+      "basis": "Time-based with the full move-out checklist as the target, worked around furniture.",
+      "pricing": {
+        "price": 460,
+        "was_price": 480,
+        "hours": 6,
+        "crew": 2,
+        "extra_hour": 80,
+        "source": "site"
+      },
+      "included_customer": [
+        "Kitchen, detailed clean",
+        "Inside oven, fridge and microwave",
+        "Cabinet and drawer fronts, inside where reachable",
+        "Bathrooms scrubbed top to bottom",
+        "Baseboards, doors, trim and fixtures",
+        "Ceiling fans, vents and light fixtures",
+        "Interior windows, sills and tracks",
+        "All floors throughout"
+      ],
+      "cleaner_instructions": [
+        "Always two cleaners."
+      ],
+      "cleaner_instructions_source": "approved",
+      "addons": [
+        "extraHours",
+        "carpet",
+        "carpetPetEnzyme",
+        "windows",
+        "garage",
+        "cardetail"
+      ],
+      "guarantee": "satisfaction",
+      "source": "site"
+    },
+    "carpet": {
+      "name": "Carpet Cleaning",
+      "sold": [
+        "website",
+        "phone"
+      ],
+      "pricing": {
+        "price_per_room": 50,
+        "minimum": 120,
+        "pet_enzyme_per_room": 25,
+        "note": "Online booking starts at 2 rooms ($120 covers 1 to 2 rooms).",
+        "source": "site"
+      },
+      "time": "Typical job length 3 hours",
+      "time_source": "approved",
+      "included_customer": [
+        "Hot-water extraction",
+        "Pre-treatment",
+        "Normal spot treatment",
+        "For the rooms selected"
+      ],
+      "cleaner_instructions": [
+        "Mytee 2002CS; Mytee-trained crew only."
+      ],
+      "cleaner_instructions_source": "approved",
+      "guarantee": "satisfaction",
+      "source": "site"
+    },
+    "cardetailing": {
+      "name": "Interior Car Detailing",
+      "sold": [
+        "website",
+        "phone"
+      ],
+      "pricing": {
+        "standard": 120,
+        "standard_hours": 3,
+        "deep": 240,
+        "deep_hours": 6,
+        "pet_hair": 50,
+        "source": "site"
+      },
+      "included_customer": [
+        "Full interior vacuum",
+        "Dash, console, doors and trim wiped down",
+        "Interior glass",
+        "Door jambs",
+        "Deep only: shampooed seats and carpets, vents and crevices"
+      ],
+      "exclusions": [
+        "Exterior wash or wax"
+      ],
+      "guarantee": "satisfaction",
+      "source": "site"
+    },
+    "hourly": {
+      "name": "Hourly Cleaning",
+      "sold": [
+        "phone or text only"
+      ],
+      "pricing": {
+        "per_cleaner_per_hour": 40,
+        "min_hours": 3,
+        "max_hours": 8,
+        "max_cleaners": 4,
+        "source": "site"
+      },
+      "customer_expectation": "The customer is booking time on their own priority list, not a finished checklist.",
+      "addons": [
+        "fridge",
+        "laundry",
+        "cardetail",
+        "windows",
+        "garage"
+      ],
+      "guarantee": "none",
+      "source": "site"
+    },
+    "airbnb": {
+      "name": "Airbnb Turnover Cleaning",
+      "sold": [
+        "website (custom quote)",
+        "phone"
+      ],
+      "pricing": {
+        "note": "Always a custom quote, texted for approval before the day.",
+        "source": "site"
+      },
+      "options": [
+        "Laundry",
+        "Restocking",
+        "Same-day turnover"
+      ],
+      "source": "site"
+    }
+  },
+  "open_decisions": {
+    "D3": "Fort Sill / Corvias move-out price. Liz treats the Zep LVP floor polish as a $100 charge, Fort Sill only. Confirm that and whether the base price is the standard ladder.",
+    "D5": "Prices and scope for Fort Sill Punch List, Make-Ready Clean, Commercial and paid Recleans.",
+    "D10": "Walls on move-outs: take 'walls' out of Liz's description unless the cleaner checklist includes them. Approved in principle; needs the crew app checklist to confirm.",
+    "D12": "Condition and no-water surcharges. Liz sets them case by case ($100, $150, new totals up to $699); nothing is written down.",
+    "D13": "5 bedroom move-out price: website says $599; not in the list Mike confirmed."
+  },
+  "observed_from_liz": {
+    "source": "liz",
+    "deep_price": "Quotes the 6-hour clean at $240 on calls and in texts; told one caller the website says $230.",
+    "reset_price": "Quotes Whole-Home Reset at $480.",
+    "moveout_scope": "Describes move-outs as including the walls (4 calls), behind the fridge and oven, and a garage sweep. Walls are not in the website scope.",
+    "moveout_quote_inputs": "Asks for square footage as well as bedrooms and bathrooms; quotes by bedrooms ($399 for 3 bed, matching the website). Asks whether power and water are on.",
+    "moveout_crew": "Told a caller the $399 clean is '2 cleaners'.",
+    "duncan_travel_fee": "Texted a customer a $50 travel fee to Duncan.",
+    "no_water_fee": "Texted a property manager a $150 extra fee when the cleaner had to carry water.",
+    "condition_surcharges": "Reprices heavy jobs by text or call with photos: +$100 for feces/roaches or raw sewage, totals raised to $400, $599 and $699.",
+    "junk_haul": "Quoted $100 and $175, and asked to add $75 after underestimating dump trips.",
+    "fort_sill_floor_polish": "Told a crew member the LVP floor polish is a $100 charge and only for Fort Sill.",
+    "payment": "Secure pay link by text and email after the clean; debit or credit card; checks accepted from some clients.",
+    "reminder": "Tells callers they get a confirmation at booking and another 24 hours before."
+  },
+  "resolved_2026_11_26": [
+    "D1 wider add-on list kept",
+    "D2 no headcount to customers",
+    "D4 Move-Out Plus Carpet folded into Move-Out + carpet",
+    "D6 tax line removed",
+    "D7 no cancellation fee",
+    "D8 power added to questionnaire",
+    "D9 phone prices match website",
+    "D11 Duncan $50 travel fee published"
+  ]
+}
