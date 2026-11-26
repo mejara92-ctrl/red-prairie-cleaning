@@ -1,6 +1,6 @@
 {
   "_about": "Red Prairie Cleaning master service catalog. This is the ONE place a service's name, price, scope, add-ons, limits, time and policies are defined. Change it here, bump `revision` and `revised`, then run tools/check-catalog.js. Website, crew app and Liz's reference must match this file.",
-  "revision": "2026-11-26.3",
+  "revision": "2026-11-26.4",
   "revised": "2026-11-26",
   "status": "DRAFT. Website facts verified against the site files and the live /pricing page on 2026-11-26. Liz's side checked on 2026-11-26 against Quo (customer line 580-215-0915): the 100 most recent call transcripts (Nov 6 to Nov 25) and her outgoing texts since Oct 27. Crew app and the /call console have NOT been inspected. source=approved means a decision Mike stated earlier; open means it needs his answer.",
   "source_key": {
@@ -25,7 +25,7 @@
     "heavy_condition": {
       "rule": "Heavy buildup is not priced online or by phone. The customer is told to flag it at booking; the crew quotes the extra on site before starting. The customer approves it or keeps the standard clean at the booked price.",
       "definition": "Noticeably more than a lived-in home: grease in the oven or on the stovetop, heavy soap scum or hard water, trash or belongings left behind, dust or pet hair throughout.",
-      "source": "site"
+      "source": "approved"
     },
     "cannot_price_online": {
       "rule": "Move-out with water off, A/C not working, or signs of mold or pests is not priced online. It goes to a call or text for a hand quote.",
@@ -114,10 +114,7 @@
       "source": "site"
     },
     "travel_fee": {
-      "rule": "Duncan addresses carry a flat $50 travel fee per visit, shown in the total before the customer confirms. No travel fee in Lawton, Fort Sill, Cache, Elgin or Medicine Park.",
-      "fees": {
-        "Duncan": 50
-      },
+      "rule": "No travel fee is published or charged through the website for any service town, Duncan included. If the office sees a problem with a job (distance, access, condition), it contacts the customer directly before the visit.",
       "source": "approved"
     },
     "add_on_list": {
@@ -125,7 +122,15 @@
       "source": "approved"
     },
     "phone_prices": {
-      "rule": "Liz quotes the same prices as the website: Basic $120 / 3 hours, Deep $230 / 6 hours, Whole-Home Reset $460 / 6 hours with two cleaners. More time is the better deal. Move-out: 1 bed $199, 2 bed $299, 3 bed $399, 4 bed $499.",
+      "rule": "Liz quotes the same prices as the website: Basic $120 / 3 hours, Deep $230 / 6 hours, Whole-Home Reset $460 / 6 hours with two cleaners. More time is the better deal. Move-out: 1 bed $199, 2 bed $299, 3 bed $399, 4 bed $499, 5 bed $599, 6+ custom quote.",
+      "source": "approved"
+    },
+    "surcharges": {
+      "rule": "No fixed surcharge list. Extra charges for condition, missing utilities or hauling are set per incident. The office contacts the customer directly and agrees the price before the crew starts or continues; nothing is added afterward.",
+      "source": "approved"
+    },
+    "standard_across_platforms": {
+      "rule": "Website, crew app and Liz use the same names, prices, scope and policies from this catalog.",
       "source": "approved"
     }
   },
@@ -237,8 +242,7 @@
         "six_plus_bedrooms": "Custom quote by call or text",
         "bathrooms": "Never change the price",
         "square_footage": "Never changes the price",
-        "source": "site",
-        "five_bedrooms_note": "Website lists 5 bedrooms at $599. Mike confirmed 1 to 4 bedrooms on 2026-11-26; 5 bedroom not yet reconfirmed."
+        "source": "approved"
       },
       "time_and_crew": {
         "planned": {
@@ -313,9 +317,8 @@
       ],
       "extends": "moveout",
       "pricing": {
-        "note": "The website's Fort Sill page shows the standard move-out prices ($199 to $599). Whether Corvias housing is priced the same is not confirmed.",
-        "source": "open",
-        "decision": "D3"
+        "note": "Same price ladder as Move-Out Cleaning.",
+        "source": "site"
       },
       "corvias_requirements": [
         "Never put anything in the home's trash cans.",
@@ -324,7 +327,11 @@
         "Corvias requires Zep Wet-Look LVP floor polish. Crew brings it or requests it."
       ],
       "corvias_requirements_source": "approved",
-      "guarantee": "deposit"
+      "guarantee": "deposit",
+      "internal": [
+        "Zep Wet-Look LVP floor polish is a Corvias-specific requirement. It is an internal item: never quoted, described or sold to residential customers on the website or by phone."
+      ],
+      "internal_source": "approved"
     },
     "moveout_plus_carpet": {
       "name": "Move-Out Plus Carpet",
@@ -334,16 +341,12 @@
     },
     "fortsill_punch_list": {
       "name": "Fort Sill Punch List",
+      "internal": true,
       "sold": [
-        "phone only; deliberately not on the website"
+        "internal only; never on the website or quoted to the public"
       ],
       "time": "Typical job length 4 hours",
-      "time_source": "approved",
-      "pricing": {
-        "note": "No price or scope on file in anything inspected.",
-        "source": "open",
-        "decision": "D5"
-      }
+      "source": "approved"
     },
     "make_ready": {
       "name": "Make-Ready Clean",
@@ -611,11 +614,8 @@
     }
   },
   "open_decisions": {
-    "D3": "Fort Sill / Corvias move-out price. Liz treats the Zep LVP floor polish as a $100 charge, Fort Sill only. Confirm that and whether the base price is the standard ladder.",
-    "D5": "Prices and scope for Fort Sill Punch List, Make-Ready Clean, Commercial and paid Recleans.",
-    "D10": "Walls on move-outs: take 'walls' out of Liz's description unless the cleaner checklist includes them. Approved in principle; needs the crew app checklist to confirm.",
-    "D12": "Condition and no-water surcharges. Liz sets them case by case ($100, $150, new totals up to $699); nothing is written down.",
-    "D13": "5 bedroom move-out price: website says $599; not in the list Mike confirmed."
+    "D5": "Prices and scope for Make-Ready Clean, Commercial and paid Recleans (outside the 48-hour guarantee).",
+    "D10": "Walls on move-outs: take 'walls' out of Liz's description unless the cleaner checklist includes them. Approved in principle; needs the crew app checklist to confirm."
   },
   "observed_from_liz": {
     "source": "liz",
@@ -624,7 +624,6 @@
     "moveout_scope": "Describes move-outs as including the walls (4 calls), behind the fridge and oven, and a garage sweep. Walls are not in the website scope.",
     "moveout_quote_inputs": "Asks for square footage as well as bedrooms and bathrooms; quotes by bedrooms ($399 for 3 bed, matching the website). Asks whether power and water are on.",
     "moveout_crew": "Told a caller the $399 clean is '2 cleaners'.",
-    "duncan_travel_fee": "Texted a customer a $50 travel fee to Duncan.",
     "no_water_fee": "Texted a property manager a $150 extra fee when the cleaner had to carry water.",
     "condition_surcharges": "Reprices heavy jobs by text or call with photos: +$100 for feces/roaches or raw sewage, totals raised to $400, $599 and $699.",
     "junk_haul": "Quoted $100 and $175, and asked to add $75 after underestimating dump trips.",
@@ -640,6 +639,10 @@
     "D7 no cancellation fee",
     "D8 power added to questionnaire",
     "D9 phone prices match website",
-    "D11 Duncan $50 travel fee published"
+    "D11 no travel fee on the website; office contacts the customer directly",
+    "D3 Fort Sill uses the standard ladder; floor polish is Corvias-specific and internal",
+    "D12 surcharges are per incident, agreed with the customer directly",
+    "D13 5 bedroom move-out is $599",
+    "Fort Sill Punch List is internal"
   ]
 }
