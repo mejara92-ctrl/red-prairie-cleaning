@@ -1,8 +1,8 @@
 {
   "_about": "Red Prairie Cleaning master service catalog. This is the ONE place a service's name, price, scope, add-ons, limits, time and policies are defined. Change it here, bump `revision` and `revised`, then run tools/check-catalog.js. Website, crew app and Liz's reference must match this file.",
-  "revision": "2026-11-26.4",
-  "revised": "2026-11-26",
-  "status": "DRAFT. Website facts verified against the site files and the live /pricing page on 2026-11-26. Liz's side checked on 2026-11-26 against Quo (customer line 580-215-0915): the 100 most recent call transcripts (Nov 6 to Nov 25) and her outgoing texts since Oct 27. Crew app and the /call console have NOT been inspected. source=approved means a decision Mike stated earlier; open means it needs his answer.",
+  "revision": "2026-12-12.3",
+  "revised": "2026-12-12",
+  "status": "DRAFT. Website facts verified against the site files and the live /pricing page on 2026-11-26. Liz's side checked on 2026-11-26 against Quo (customer line 580-215-0915): the 100 most recent call transcripts (Nov 6 to Nov 25) and her outgoing texts since Oct 27. Crew app and the /call console have NOT been inspected. source=approved means a decision Mike stated earlier; open means it needs his answer. Dec 12 revision: Move-In Cleaning, carpet staircase and hallway, carpet-only pet enzyme by room, and the Dec 9 rule that only move-out prices are confirmed on arrival, each checked in the website files on 2026-12-12. Dec 12 (later): add-ons cut to carpet and junk haul; Green Clean and On-Demand Help added.",
   "source_key": {
     "site": "Verified in the website files (js/rp-pricing-engine.js, js/rp-messages.js, booking flow, /pricing) on the revised date",
     "approved": "Decision Mike stated directly; not yet confirmed against the app or Liz's console",
@@ -19,8 +19,8 @@
       "source": "approved"
     },
     "price_confirmation": {
-      "rule": "The online or phone price is the quote. The crew does a quick walkthrough on arrival and confirms it with the customer before starting. Any change is agreed before work starts; nothing is added afterward. Never promise a firm price with no re-check on arrival.",
-      "source": "site"
+      "rule": "Move-outs only: the online or phone price is the quote, the crew walks through on arrival and confirms it before starting, any change is agreed before work starts and nothing is added afterward. Basic, Deep, Whole-Home Reset and Hourly are priced for time; their price does not change on arrival. Never promise a move-out price with no re-check on arrival.",
+      "source": "approved"
     },
     "heavy_condition": {
       "rule": "Heavy buildup is not priced online or by phone. The customer is told to flag it at booking; the crew quotes the extra on site before starting. The customer approves it or keeps the standard clean at the booked price.",
@@ -118,7 +118,8 @@
       "source": "approved"
     },
     "add_on_list": {
-      "rule": "The add-ons in this catalog are the full approved list (carpet, pet enzyme, exterior windows and screens, garage floor, junk haul, car detailing, extra time, second cleaner, and laundry and fridge interior on Hourly).",
+      "rule": "Add-ons sold: carpet cleaning (with pet enzyme) and junk haul. Timed cleans can also add extra time and a second cleaner. Any Basic, Deep, Whole-Home Reset or move-out can be a Green Clean (+50%). Garage floor wash, exterior windows, car detailing as an add-on, laundry and fridge add-ons, and handyman or make-ready repairs are no longer sold.",
+      "note": "Cut Dec 12, 2026 (Mike).",
       "source": "approved"
     },
     "phone_prices": {
@@ -131,6 +132,10 @@
     },
     "standard_across_platforms": {
       "rule": "Website, crew app and Liz use the same names, prices, scope and policies from this catalog.",
+      "source": "approved"
+    },
+    "green_clean": {
+      "rule": "Green Clean: non-toxic, eco-friendly products only. 50% on top of the cleaning price (rounded to the dollar) on Basic, Deep, Whole-Home Reset and move-outs, extra time and a second cleaner included; not on carpet or junk. Basic $180, Deep $345, Reset $690, move-outs $299 / $449 / $599 / $749 / $899. Sent to HighLevel as an add-on line 'Green Clean' and a 'GREEN CLEAN:' job-details line.",
       "source": "approved"
     }
   },
@@ -148,7 +153,8 @@
       "requires": "carpet",
       "customer_wording": "Breaks down pet odor and stains at the source.",
       "cleaner_task": "Apply enzyme treatment in every booked carpet room.",
-      "source": "site"
+      "source": "site",
+      "note": "As an add-on to another clean it covers every booked carpet room. Carpet-only bookings pick the rooms (see services.carpet)."
     },
     "windows": {
       "name": "Exterior Windows",
@@ -158,14 +164,16 @@
       "two_story_uplift_pct": 40,
       "customer_wording": "$6 a window, $100 minimum. Screens +$3 a window. Two-story +40%. Crew confirms the count before starting.",
       "cleaner_task": "Exterior glass on the booked windows; screens removed, washed and rehung only if screens were booked. Confirm count with customer before starting.",
-      "source": "site"
+      "source": "site",
+      "retired": "Not offered since Dec 12, 2026 (Mike). Kept only so old bookings still read; never quote or sell it."
     },
     "garage": {
       "name": "Garage Floor Wash",
       "price": 100,
       "customer_wording": "Garage floor washed. Garage must be completely empty.",
       "cleaner_task": "Wash the garage floor. If the garage is not empty, call the office before starting.",
-      "source": "site"
+      "source": "site",
+      "retired": "Not offered since Dec 12, 2026 (Mike). Kept only so old bookings and check-catalog.js still read; never quote or sell it."
     },
     "junk": {
       "name": "Junk Haul",
@@ -188,7 +196,8 @@
       "pet_hair": 50,
       "customer_wording": "Standard: vacuum, wipe-down, glass, door jambs. Deep adds shampooed seats and carpets, vents and crevices. Interior only.",
       "cleaner_task": "Interior detail at the booked level; pet hair removal only if booked.",
-      "source": "site"
+      "source": "site",
+      "retired": "Not offered since Dec 12, 2026 (Mike). Kept only so old bookings and check-catalog.js still read; never quote or sell it."
     },
     "extraHours": {
       "name": "Extra Time",
@@ -210,20 +219,23 @@
       "price_per_load": 35,
       "customer_wording": "Wash, dry and fold by the load. Hourly Cleaning only, booked by phone.",
       "cleaner_task": "Booked number of loads.",
-      "source": "site"
+      "source": "site",
+      "retired": "Not offered since Dec 12, 2026 (Mike). Kept only so old bookings and check-catalog.js still read; never quote or sell it."
     },
     "fridge": {
       "name": "Refrigerator Interior",
       "price": 50,
       "customer_wording": "Shelves, drawers, walls and spills. Hourly Cleaning only; already included in every move-out.",
       "cleaner_task": "Clean inside the refrigerator.",
-      "source": "site"
+      "source": "site",
+      "retired": "Not offered since Dec 12, 2026 (Mike). Kept only so old bookings and check-catalog.js still read; never quote or sell it."
     }
   },
   "services": {
     "moveout": {
       "name": "Move-Out Cleaning",
       "also_called": [
+        "Move-In Cleaning",
         "Move-In / Move-Out Cleaning"
       ],
       "sold": [
@@ -298,16 +310,16 @@
       ],
       "addons": [
         "carpet",
-        "carpetPetEnzyme",
-        "windows",
-        "garage",
-        "junk",
-        "cardetail"
+        "junk"
       ],
       "condition_limits": "Standard move-out condition. Heavy buildup quoted on site. Water off, A/C out, mold or pests: hand quote by phone.",
       "guarantee": "deposit",
       "source": "site",
-      "quote_inputs": "Bedrooms set the price. Do not ask for square footage."
+      "quote_inputs": "Bedrooms set the price. Do not ask for square footage.",
+      "move_in": {
+        "rule": "Move-In Cleaning is offered on the website beside Move-Out at the same price, checklist and crew. It books as service Move-Out Cleaning with a 'MOVE-IN CLEAN' line in the job details.",
+        "source": "site"
+      }
     },
     "moveout_fortsill": {
       "name": "Fort Sill Move-Out",
@@ -422,11 +434,7 @@
       "addons": [
         "extraHours",
         "secondCleaner",
-        "carpet",
-        "carpetPetEnzyme",
-        "windows",
-        "garage",
-        "cardetail"
+        "carpet"
       ],
       "guarantee": "satisfaction",
       "source": "site"
@@ -468,11 +476,7 @@
       "addons": [
         "extraHours",
         "secondCleaner",
-        "carpet",
-        "carpetPetEnzyme",
-        "windows",
-        "garage",
-        "cardetail"
+        "carpet"
       ],
       "guarantee": "satisfaction",
       "source": "site"
@@ -508,11 +512,7 @@
       "cleaner_instructions_source": "approved",
       "addons": [
         "extraHours",
-        "carpet",
-        "carpetPetEnzyme",
-        "windows",
-        "garage",
-        "cardetail"
+        "carpet"
       ],
       "guarantee": "satisfaction",
       "source": "site"
@@ -528,7 +528,11 @@
         "minimum": 120,
         "pet_enzyme_per_room": 25,
         "note": "Online booking starts at 2 rooms ($120 covers 1 to 2 rooms).",
-        "source": "site"
+        "source": "site",
+        "staircase": 50,
+        "staircase_note": "Carpeted staircase is $50, added on top of the $120 minimum.",
+        "hallway": "A hallway counts as one room.",
+        "pet_enzyme_note": "On carpet-only bookings the customer picks which rooms get pet enzyme, $25 a room for those rooms."
       },
       "time": "Typical job length 3 hours",
       "time_source": "approved",
@@ -570,7 +574,8 @@
         "Exterior wash or wax"
       ],
       "guarantee": "satisfaction",
-      "source": "site"
+      "source": "site",
+      "retired": "Dec 12, 2026: no longer its own service or an add-on. Interior car detailing is now an On-Demand Help task at $60 an hour (see services.ondemand). The $120 / $240 prices are retired."
     },
     "hourly": {
       "name": "Hourly Cleaning",
@@ -585,13 +590,7 @@
         "source": "site"
       },
       "customer_expectation": "The customer is booking time on their own priority list, not a finished checklist.",
-      "addons": [
-        "fridge",
-        "laundry",
-        "cardetail",
-        "windows",
-        "garage"
-      ],
+      "addons": [],
       "guarantee": "none",
       "source": "site"
     },
@@ -611,6 +610,31 @@
         "Same-day turnover"
       ],
       "source": "site"
+    },
+    "ondemand": {
+      "name": "On-Demand Help",
+      "sold": [
+        "website",
+        "phone"
+      ],
+      "pricing": {
+        "per_hour": 60,
+        "min_hours": 2,
+        "max_hours_online": 8,
+        "crew": 1,
+        "source": "approved"
+      },
+      "tasks": [
+        "Dishes",
+        "In-Home Laundry",
+        "Organizing",
+        "Interior Car Detailing"
+      ],
+      "customer_expectation": "The customer picks the tasks and the hours; we work their list in order for the hours booked. Price does not change on arrival.",
+      "guarantee": "none",
+      "addons": [],
+      "booking_note": "Books as service 'On-Demand Help' (key ondemand) with an 'ON-DEMAND:' line listing tasks and hours in the job details.",
+      "source": "approved"
     }
   },
   "open_decisions": {
@@ -644,5 +668,14 @@
     "D12 surcharges are per incident, agreed with the customer directly",
     "D13 5 bedroom move-out is $599",
     "Fort Sill Punch List is internal"
+  ],
+  "resolved_2026_12_12": [
+    "Move-In Cleaning sold beside Move-Out at the same price",
+    "Carpet-only: staircase +$50 on top of the minimum; a hallway is one room; pet enzyme picked by room",
+    "Price confirmed on arrival for move-outs only (Mike, Dec 9)",
+    "Exterior window washing is no longer offered (Mike, Dec 12)",
+    "Add-ons cut to carpet cleaning and junk haul; garage floor wash and handyman repairs dropped (Mike, Dec 12)",
+    "Green Clean: +50%, non-toxic products only (Mike, Dec 12)",
+    "On-Demand Help on the front page: dishes, in-home laundry, organizing, interior car detailing; $60 an hour, 2-hour minimum (Mike, Dec 12)"
   ]
 }
